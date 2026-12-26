@@ -7,7 +7,7 @@ workflows:
     environment:
       ios_signing:
         distribution_type: ad_hoc
-        bundle_identifier: com.example.PulseEQ
+        bundle_identifier: com.xqc764.pulseeq
       xcode: latest
 
     scripts:
