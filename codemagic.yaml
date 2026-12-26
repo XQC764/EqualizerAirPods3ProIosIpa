@@ -12,7 +12,7 @@ workflows:
       - name: Build unsigned private IPA
         script: |
           xcodebuild \
-            -project "PulseEQ.xcodeproj" \
+            -project "PulseEQ-iOS-Project/PulseEQ/PulseEQ.xcodeproj"
             -scheme "PulseEQ" \
             -configuration Release \
             -sdk iphoneos \
