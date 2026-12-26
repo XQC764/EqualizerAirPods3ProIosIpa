@@ -1,0 +1,40 @@
+workflows:
+  pulseeq-ios:
+    name: PulseEQ Private IPA Build
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    environment:
+      xcode: latest
+
+    scripts:
+      - name: Build unsigned private IPA
+        script: |
+          set -e
+          xcodebuild \
+            -project "PulseEQ-iOS-Project/PulseEQ/PulseEQ.xcodeproj" \
+            -scheme "PulseEQ" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA
+        script: |
+          set -e
+          mkdir -p build/ios/ipa
+          mkdir -p build/Payload
+
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/PulseEQ.app"
+          test -d "$APP_PATH"
+          cp -R "$APP_PATH" build/Payload/
+
+          cd build
+          zip -r ios/ipa/PulseEQ-unsigned.ipa Payload
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
