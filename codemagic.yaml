@@ -42,10 +42,18 @@ workflows:
           DERIVED_DATA="$REPO_DIR/build/DerivedData"
           mkdir -p "$REPO_DIR/build"
 
-          # Build the native target instead of relying on a user/shared scheme.
+          # Use the shared PulseEQ scheme. Xcode requires -scheme (or
+          # -target) whenever -derivedDataPath is supplied. The scheme is
+          # committed under xcshareddata/xcschemes/PulseEQ.xcscheme.
+          SCHEME_FILE="$PROJECT_PATH/xcshareddata/xcschemes/PulseEQ.xcscheme"
+          if [ ! -f "$SCHEME_FILE" ]; then
+            echo "ERROR: Shared Xcode scheme not found: $SCHEME_FILE"
+            find "$PROJECT_PATH/xcshareddata/xcschemes" -maxdepth 1 -name '*.xcscheme' -print 2>/dev/null || true
+            exit 1
+          fi
           xcodebuild \
             -project "$PROJECT_PATH" \
-            -target "PulseEQ" \
+            -scheme "PulseEQ" \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
