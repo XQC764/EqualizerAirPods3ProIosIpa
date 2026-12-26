@@ -8,32 +8,84 @@ workflows:
       xcode: latest
 
     scripts:
-      - name: Build unsigned private IPA
+      - name: Locate project and build unsigned iOS app
         script: |
-          set -e
+          set -euo pipefail
+
+          REPO_DIR="${CM_BUILD_DIR:-$PWD}"
+          cd "$REPO_DIR"
+          echo "Repository checkout: $REPO_DIR"
+          echo "Top-level files:"
+          ls -la
+
+          # Prefer the expected repository location, but also support archives
+          # committed with an extra enclosing folder.
+          EXPECTED_PROJECT="$REPO_DIR/PulseEQ-iOS-Project/PulseEQ/PulseEQ.xcodeproj"
+          if [ -d "$EXPECTED_PROJECT" ]; then
+            PROJECT_PATH="$EXPECTED_PROJECT"
+          else
+            PROJECT_PATH="$(find "$REPO_DIR" -type d -name 'PulseEQ.xcodeproj' -not -path '*/build/*' -print -quit)"
+          fi
+
+          if [ -z "${PROJECT_PATH:-}" ] || [ ! -d "$PROJECT_PATH" ]; then
+            echo "ERROR: PulseEQ.xcodeproj was not found in the checked-out repository."
+            echo "Xcode project directories found:"
+            find "$REPO_DIR" -type d -name '*.xcodeproj' -print || true
+            echo "Repository paths (first 250):"
+            find "$REPO_DIR" -maxdepth 5 -print | sort | head -250
+            exit 1
+          fi
+
+          echo "Using Xcode project: $PROJECT_PATH"
+          test -f "$PROJECT_PATH/project.pbxproj"
+
+          DERIVED_DATA="$REPO_DIR/build/DerivedData"
+          mkdir -p "$REPO_DIR/build"
+
+          # Build the native target instead of relying on a user/shared scheme.
           xcodebuild \
-            -project "PulseEQ-iOS-Project/PulseEQ/PulseEQ.xcodeproj" \
-            -scheme "PulseEQ" \
+            -project "$PROJECT_PATH" \
+            -target "PulseEQ" \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build/DerivedData \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$DERIVED_DATA" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             build
 
-      - name: Package IPA
+      - name: Package unsigned IPA
         script: |
-          set -e
-          mkdir -p build/ios/ipa
-          mkdir -p build/Payload
+          set -euo pipefail
 
-          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/PulseEQ.app"
-          test -d "$APP_PATH"
-          cp -R "$APP_PATH" build/Payload/
+          REPO_DIR="${CM_BUILD_DIR:-$PWD}"
+          DERIVED_DATA="$REPO_DIR/build/DerivedData"
+          OUTPUT_DIR="$REPO_DIR/build/ios/ipa"
+          PACKAGE_DIR="$REPO_DIR/build/ipa-package"
+          APP_PATH="$DERIVED_DATA/Build/Products/Release-iphoneos/PulseEQ.app"
+          OUTPUT_IPA="$OUTPUT_DIR/PulseEQ-unsigned.ipa"
 
-          cd build
-          zip -r ios/ipa/PulseEQ-unsigned.ipa Payload
+          if [ ! -d "$APP_PATH" ]; then
+            echo "ERROR: Expected app bundle not found: $APP_PATH"
+            echo "Available app bundles:"
+            find "$DERIVED_DATA/Build/Products" -maxdepth 4 -type d -name '*.app' -print || true
+            exit 1
+          fi
+
+          rm -rf "$PACKAGE_DIR"
+          mkdir -p "$PACKAGE_DIR/Payload" "$OUTPUT_DIR"
+          rm -f "$OUTPUT_IPA"
+          ditto "$APP_PATH" "$PACKAGE_DIR/Payload/PulseEQ.app"
+
+          (
+            cd "$PACKAGE_DIR"
+            /usr/bin/zip -qry "$OUTPUT_IPA" Payload
+          )
+
+          test -s "$OUTPUT_IPA"
+          echo "Created unsigned IPA: $OUTPUT_IPA"
+          /usr/bin/unzip -l "$OUTPUT_IPA" | head -30
 
     artifacts:
       - build/ios/ipa/*.ipa
