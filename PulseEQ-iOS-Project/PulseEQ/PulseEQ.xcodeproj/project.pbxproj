@@ -135,6 +135,8 @@
 			CODE_SIGN_STYLE = Automatic;
 			GENERATE_INFOPLIST_FILE = YES;
 			INFOPLIST_KEY_CFBundleDisplayName = PulseEQ;
+			INFOPLIST_KEY_CFBundleShortVersionString = 1.0;
+			INFOPLIST_KEY_CFBundleVersion = 1;
 			INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 			INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect PulseEQ to your companion SoundCloud backend on your network.";
 			INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
@@ -150,6 +152,8 @@
 			CODE_SIGN_STYLE = Automatic;
 			GENERATE_INFOPLIST_FILE = YES;
 			INFOPLIST_KEY_CFBundleDisplayName = PulseEQ;
+			INFOPLIST_KEY_CFBundleShortVersionString = 1.0;
+			INFOPLIST_KEY_CFBundleVersion = 1;
 			INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 			INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Connect PulseEQ to your companion SoundCloud backend on your network.";
 			INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
