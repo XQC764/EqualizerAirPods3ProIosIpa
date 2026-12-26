@@ -58,7 +58,7 @@
 /* Begin PBXNativeTarget section */
 		E10000000000000000000001 /* PulseEQ */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F10000000000000000000002 /* Build configuration list for PBXNativeTarget "PulseEQ" */;
+			buildConfigurationList = F20000000000000000000002 /* Build configuration list for PBXNativeTarget "PulseEQ" */;
 			buildPhases = (
 				C10000000000000000000003 /* Sources */,
 				C10000000000000000000001 /* Frameworks */,
@@ -81,7 +81,7 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {E10000000000000000000001 = {CreatedOnToolsVersion = 16.0; };};
 			};
-			buildConfigurationList = F10000000000000000000001 /* Build configuration list for PBXProject "PulseEQ" */;
+			buildConfigurationList = F20000000000000000000001 /* Build configuration list for PBXProject "PulseEQ" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -163,8 +163,8 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		F10000000000000000000001 /* Build configuration list for PBXProject "PulseEQ" */ = {isa = XCConfigurationList; buildConfigurations = (F10000000000000000000001 /* Project-level Debug */, F10000000000000000000002 /* Project-level Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-		F10000000000000000000002 /* Build configuration list for PBXNativeTarget "PulseEQ" */ = {isa = XCConfigurationList; buildConfigurations = (F10000000000000000000003 /* Target Debug */, F10000000000000000000004 /* Target Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F20000000000000000000001 /* Build configuration list for PBXProject "PulseEQ" */ = {isa = XCConfigurationList; buildConfigurations = (F10000000000000000000001 /* Project-level Debug */, F10000000000000000000002 /* Project-level Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		F20000000000000000000002 /* Build configuration list for PBXNativeTarget "PulseEQ" */ = {isa = XCConfigurationList; buildConfigurations = (F10000000000000000000003 /* Target Debug */, F10000000000000000000004 /* Target Release */); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* End XCConfigurationList section */
 	};
 	rootObject = E10000000000000000000002 /* Project object */;
